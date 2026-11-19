@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Box (caixa-do-agente) — the harness matters more than the model</title>
+<meta name="description" content="Free kit: score your agent's harness from 0 to 10 (Claude Code, Codex, DeepSeek Harness) and run any agent in a disposable Docker box, with no network and without your .env files.">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/caixa-do-agente/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/caixa-do-agente/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/caixa-do-agente/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
+    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    color-scheme:light;
+  }
+  body.light .hero .glow{opacity:.5}
+  body.light pre{background:#0e0e14;color:#d6d6e0}
+  body.light pre .c{color:#8a8a98}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}
+  a{color:var(--amb);text-decoration:none}
+  code,pre{font-family:"JetBrains Mono",monospace}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+  .mut{color:var(--mut)} .amb{color:var(--amb)}
+  .chip{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);font-weight:600;font-family:Sora}
+  nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:rgba(12,12,16,.78);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+  nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
+  nav .brand .emoji{font-size:1.25rem}
+  nav .sep{color:var(--mut);opacity:.45}
+  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .inema:hover{filter:brightness(1.15)}
+  nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .pro:hover{filter:brightness(1.15)}
+  nav .clubpro{display:inline-flex;align-items:center;gap:6px}
+  nav .links{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:.92rem}
+  nav .links a.sec{color:var(--mut)} nav .links a.sec:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px;font-family:Sora;font-size:.78rem}
+  .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
+  .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
+  .tgl:hover{border-color:var(--amb)}
+  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+  @media(max-width:760px){nav .links a.sec{display:none}}
+  @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero .glow{position:absolute;inset:-40% -20% auto auto;width:70%;height:600px;background:radial-gradient(closest-side,rgba(226,162,59,.22),transparent 70%);pointer-events:none}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:74px 22px}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;letter-spacing:-.025em}
+  .hero p.lead{font-size:1.18rem;color:var(--mut);margin:1.1em 0 1.6em;max-width:34ch}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}
+  .hero figure img{width:100%;height:auto;display:block}
+  .resumo{padding:38px 0 34px;border-bottom:1px solid var(--line)}
+  .resumo p{font-size:1.12rem;line-height:1.7;max-width:74ch;margin:.55em 0 0}
+  @media(max-width:780px){.hero .wrap{grid-template-columns:1fr;padding:48px 22px}}
+  section{padding:62px 0;border-bottom:1px solid var(--line)}
+  section h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.02em}
+  section .sub{color:var(--mut);margin:.6em 0 2em;max-width:62ch}
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:820px){.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:540px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{font-size:1.05rem;margin-bottom:.4em}
+  .card p{color:var(--mut);font-size:.92rem;margin:0}
+  .num{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:8px;background:rgba(226,162,59,.14);color:var(--amb);font-family:Sora;font-weight:800;font-size:.9rem;margin-bottom:.7em}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .flow span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.45em .9em;font-size:.85rem;font-family:Sora;font-weight:600}
+  .flow .arr{color:var(--amb);border:none;background:none;padding:0 .1em}
+  pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.86rem;line-height:1.6;color:#d6d6e0}
+  pre .c{color:#6f6f7c} pre .k{color:var(--amb2)} pre .s{color:#9ece6a}
+  .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
+  .step>div,.card{min-width:0}
+  p code,li code,td code{overflow-wrap:anywhere}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step h3{font-size:1.12rem;margin-bottom:.3em}
+  .step p{color:var(--mut);margin:.2em 0 .7em}
+  .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:680px){.ex{grid-template-columns:1fr}}
+  .ex figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .ex figure img{width:100%;height:auto;display:block}
+  .ex figcaption{padding:12px 14px;font-size:.88rem;color:var(--mut);background:var(--card)}
+  .phase{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .phase:last-child{border:none}
+  .phase .tag{flex:0 0 92px;font-family:Sora;font-weight:800;color:var(--amb)}
+  .phase .d strong{display:block;margin-bottom:.2em}
+  .phase .d span{color:var(--mut);font-size:.92rem}
+  footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
+  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top"><span class="emoji">📦</span> Agent Box</a>
+  <span class="sep">|</span>
+  <span class="clubpro">
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <div class="links">
+    <a class="sec" href="#oque">What it is</a>
+    <a class="sec" href="#fluxo">How it works</a>
+    <a class="sec" href="#guia">User guide</a>
+    <a class="sec" href="#exemplos">Examples</a>
+    <a class="sec" href="#mapa">Kit map</a>
+    <span class="lang"><a href="../">PT</a><a class="on" href="./">EN</a><a href="../es/">ES</a></span>
+    <button class="tgl" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+    <a class="btn" href="https://github.com/inematds/caixa-do-agente" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div>
+      <span class="chip">Model + harness = agent</span>
+      <h1>What makes an agent perform is the <span class="amb">box</span> around the model</h1>
+      <p class="lead">Score the harness you already use and run any agent in a box that is created, does the work and is destroyed, with no internet (by default) and without your secrets files. With or without a screen.</p>
+      <div class="cta">
+        <a class="btn" href="#guia">Start the guide</a>
+        <a class="btn ghost" href="https://github.com/inematds/caixa-do-agente" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </div>
+    <figure><img src="../assets/banner-en.jpg" alt="Agent Box banner: the harness matters more than the model"></figure>
+  </div>
+</header>
+
+<section id="resumo" class="resumo"><div class="wrap">
+  <span class="chip">In short</span>
+  <p>caixa-do-agente (Agent Box) is a free kit for people who already use AI agents on their computer, such as Claude Code, Codex or DeepSeek Harness. The <em>harness</em> is the software around the model: it runs the commands, controls the permissions and keeps the history. The kit scores the harness you use from 0 to 10 and runs any agent or command in a disposable Docker box, with no internet and without your secrets files (<code>.env</code>). You need Docker and Python 3.</p>
+</div></section>
+
+<section id="video" class="resumo"><div class="wrap">
+  <span class="chip">🎬 Watch the video</span>
+  <h2>China sent a new message: the end of agents</h2>
+  <p>The video behind this kit (in Portuguese): DeepSeek's body, academy and manager, and why the harness matters as much as the model.</p>
+  <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn" href="https://www.youtube.com/watch?v=XX_yzA8xyt0" target="_blank" rel="noopener">Watch on YouTube (16:9)</a> <a class="btn ghost" href="https://www.youtube.com/watch?v=9LB89_ImgPo" target="_blank" rel="noopener">Vertical version (9:16)</a></p>
+</div></section>
+
+
+<section id="simples"><div class="wrap">
+  <span class="chip">In simple terms</span>
+  <h2>A locked room where the agent works without damaging anything of yours</h2>
+  <p class="sub">When you let Claude Code, Codex, or your Jarvis tinker with your computer on its own, it can reach everything. It almost never makes a mess, but all it takes is one mistake or a malicious prompt hidden in a website or file.</p>
+  <div class="grid g3">
+    <div class="card"><h3>🔑 Your passwords</h3><p>It reads <code>.env</code> files, API keys, and SSH keys.</p></div>
+    <div class="card"><h3>🌐 The internet</h3><p>It can send your data out or download something malicious.</p></div>
+    <div class="card"><h3>📁 Your files</h3><p>It can delete or damage the real project.</p></div>
+  </div>
+  <h3 style="margin-top:28px">What the box does, in 3 steps</h3>
+  <pre><code>./caixa.sh ~/meu-projeto -- npm test</code></pre>
+  <div class="grid g3">
+    <div class="card"><h3>1. Creates</h3><p>Makes a <strong>copy</strong> of the project in a temporary folder and <strong>leaves out</strong> passwords and keys.</p></div>
+    <div class="card"><h3>2. Runs</h3><p>The agent works on the copy, in a Docker container <strong>without internet</strong>, with memory, processor, and time limits.</p></div>
+    <div class="card"><h3>3. Destroys</h3><p>Shows what changed in a <code>.patch</code> file, deletes the container, and deletes the copy.</p></div>
+  </div>
+  <p>Your original project <strong>doesn't change</strong>. You read the <code>.patch</code> and only apply it if you like it (<code>patch -p1</code>, in step 6). It's like letting a builder work on a <strong>model</strong> of your house, without the safe key: at the end, you check what they did and decide whether to do the same in the real house.</p>
+  <h3 style="margin-top:28px">The second tool: the score</h3>
+  <pre><code>python3 auditar.py ~/meu-projeto</code></pre>
+  <p>It only reads, changes nothing, and gives a <strong>score from 0 to 10</strong> for the protection you already have, based on 6 questions:</p>
+  <div class="grid g3">
+    <div class="card"><h3>📦 Box</h3><p>Does the agent run in isolation?</p></div>
+    <div class="card"><h3>✋ Approval</h3><p>Does someone confirm before dangerous actions?</p></div>
+    <div class="card"><h3>🔒 Safeguards</h3><p>Are there blocks that don't depend on the prompt?</p></div>
+    <div class="card"><h3>✅ Verification</h3><p>Is there a test to prove the work is correct?</p></div>
+    <div class="card"><h3>🧠 Context</h3><p>Does the agent have project instructions and memory?</p></div>
+    <div class="card"><h3>🔑 Secrets</h3><p>Are passwords out of its reach?</p></div>
+  </div>
+  <p>For each missing layer, the auditor points to the INEMA kit that addresses it.</p>
+  <p class="sub" style="margin-top:22px"><strong>In one sentence:</strong> your agent is the employee; caixa-do-agente is the secure room where any employee works, plus a score that tells you how protected your room is.</p>
+  <p style="margin-top:22px"><strong>Watch the video explanation</strong> (in Portuguese):</p>
+  <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><a class="btn" href="https://www.youtube.com/watch?v=PiBmzECMBrk" target="_blank" rel="noopener">Watch on YouTube (16:9)</a></p>
+</div></section>
+
+<section id="oque"><div class="wrap">
+  <span class="chip">What it is</span>
+  <h2>Three pieces, one idea: take care of the agent's body</h2>
+  <p class="sub">DeepSeek reported that the same model (V4.1 Flash) solves 65.6% of the DeepSWE tasks (a benchmark of real coding tasks) inside Codex and 74.2% in a minimal harness (mini-SWE): almost 9 points just by swapping the harness (<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash" target="_blank" rel="noopener">model card</a>). This kit brings that idea to your machine.</p>
+  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/banner-grade-en.jpg" alt="The kit's pieces: audit, box, create, execute, destroy and kit map" loading="lazy" style="width:100%;display:block"></figure>
+  <div class="grid g3">
+    <div class="card"><h3>📊 auditar.py</h3><p>Reads the settings of Claude Code, Codex and DeepSeek Harness and gives a 0 to 10 score across 6 layers: box, approval, guardrails, verification, context and secrets. It only reads, it changes nothing.</p></div>
+    <div class="card"><h3>📦 caixa.sh</h3><p>Copies the project without the secrets, runs the command in a container with no network and with memory, CPU and time limits, shows what changed and deletes everything. The original only changes with <code>--aplicar</code>.</p></div>
+    <div class="card"><h3>🗺️ Kit map</h3><p>Each missing layer points to an INEMA kit that fixes it: guardrails against prompt injection, lessons that become guardrails, project memory, local DeepSeek Harness.</p></div>
+  </div>
+</div></section>
+
+<section id="fluxo"><div class="wrap">
+  <span class="chip">How it works</span>
+  <h2>The box cycle: create, execute, destroy</h2>
+  <p class="sub">It is the same cycle DeepSeek uses to train its agents (more than 380 thousand boxes at the same time, according to its paper), at the scale of one person.</p>
+  <div class="flow">
+    <span>Copy without .env and keys</span><span class="arr">→</span>
+    <span>Container with no network</span><span class="arr">→</span>
+    <span>Memory, CPU and time limits</span><span class="arr">→</span>
+    <span>Patch with the changes</span><span class="arr">→</span>
+    <span>Container and copy deleted</span>
+  </div>
+</div></section>
+
+<section id="pre"><div class="wrap">
+  <span class="chip">Prerequisites</span>
+  <h2>What you need</h2>
+  <p class="sub">Linux with Docker running without <code>sudo</code> (your user in the <code>docker</code> group). On macOS, first run <code>brew install coreutils</code> (it provides <code>gtimeout</code>). The auditor even runs without Docker.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Docker</h3><p>For the box. Check that it responds:</p><pre><span class="c"># command</span>
+docker --version</pre></div>
+    <div class="card"><h3>Python 3</h3><p>For the auditor (no extra libraries).</p><pre><span class="c"># command</span>
+python3 --version</pre></div>
+    <div class="card"><h3>rsync</h3><p>To copy the project without the secrets.</p><pre><span class="c"># command</span>
+rsync --version | head -1</pre></div>
+  </div>
+</div></section>
+
+<section id="guia"><div class="wrap">
+  <span class="chip">User guide · step by step</span>
+  <h2>From zero to your first box in 5 minutes</h2>
+  <p class="sub">The commands use only what is in the repository. Steps 1 to 4, 6 and 7 and the first command of step 5 were run on this machine on 11/10/2026; the Claude Code examples depend on your key or login.</p>
+  <p class="sub">Flags and script output are in Portuguese: --aplicar = apply, --rede = network, --montar = mount, --interativo = interactive, --memoria = memory, --tempo = time, --imagem = image.</p>
+
+  <div class="step"><div class="b">1</div><div>
+    <h3>Get the kit</h3>
+    <p>Clone the repository and enter the folder.</p>
+<pre><span class="k">git clone https://github.com/inematds/caixa-do-agente &amp;&amp; cd caixa-do-agente</span></pre>
+  </div></div>
+
+  <div class="step"><div class="b">2</div><div>
+    <h3>Prove the box works</h3>
+    <p>18 checks (the first time it downloads the <code>node:22-slim</code> image, ~250 MB; the <code>--interativo</code> check uses the <code>script</code> command): <code>.env</code> and keys stay out, network closed, original untouched, container deleted, <code>--aplicar</code> works, <code>--env</code> passes only the requested variable, <code>--interativo</code> opens a terminal, cache and <code>node_modules</code> do not return to the original, <code>--help</code> works, and the auditor detects a secret, a disabled sandbox and a machine with no harness.</p>
+<pre><span class="k">bash testes/teste.sh</span>  <span class="c"># ends with: TUDO OK (18/18)</span></pre>
+  </div></div>
+
+  <div class="step"><div class="b">3</div><div>
+    <h3>Score your harness</h3>
+    <p>Point it at one of your projects. The auditor reads the settings of Claude Code, Codex and DeepSeek Harness (DeepSeek's open-source agent, command <code>dsh</code>): <code>~/.claude/settings.json</code>, <code>~/.codex/config.toml</code> and <code>~/.dsh/settings.yaml</code> (if they exist), and the project itself. Box, Approval and Guardrails come from the global settings combined with the project's, so projects on the same machine share those three.</p>
+    <p>Each layer is worth 2 points (OK), 1 (MEIO) or 0 (FALTA); the score is the sum divided by 12, times 10. <strong>Box</strong>: sandbox enabled in some harness. <strong>Approval</strong>: no harness in "skip everything" mode. <strong>Guardrails</strong>: <code>deny</code> rules (what the agent may never do) and <code>PreToolUse</code> hooks (a script that blocks the action beforehand). <strong>Verification</strong>: tests in the project and <code>Stop</code>/<code>PostToolUse</code> hooks (a script that checks afterwards). <strong>Context</strong>: <code>AGENTS.md</code> or <code>CLAUDE.md</code>. <strong>Secrets</strong>: no <code>.env</code> or key inside the project.</p>
+<pre><span class="k">python3 auditar.py ~/meu-projeto</span>        <span class="c"># 0 to 10 score + the next step for each layer</span>
+<span class="k">python3 auditar.py ~/meu-projeto --json</span> <span class="c"># same thing, for use in scripts</span>
+<span class="k">python3 auditar.py --help</span>               <span class="c"># the criterion for each layer</span></pre>
+  </div></div>
+
+  <div class="step"><div class="b">4</div><div>
+    <h3>Run something in the box</h3>
+    <p>Everything after <code>--</code> runs inside the container, on a copy of the project. Left out of the copy: <code>.env</code>, keys and credentials, <code>node_modules</code> and <code>.venv</code>. No network by default; if the command needs to install dependencies, use <code>--rede</code>.</p>
+<pre><span class="k">./caixa.sh ~/meu-projeto --imagem python:3.12-slim -- python3 -m unittest</span>  <span class="c"># no dependencies, no network</span>
+<span class="k">./caixa.sh ~/meu-projeto --rede -- sh -c 'npm install &amp;&amp; npm test'</span>           <span class="c"># Node: installs and tests inside the box</span></pre>
+  </div></div>
+
+  <div class="step"><div class="b">5</div><div>
+    <h3>Run an agent in the box</h3>
+    <p>Agents need to talk to the model, so use <code>--rede</code>. There are two ways in:</p>
+    <p><strong>With an API key</strong>: <code>--env NOME</code> passes only that variable from your terminal into the box. In headless mode (<code>-p</code>), Claude Code needs permission to run commands and edit files; inside the disposable box you can allow everything, because the worst case stays trapped in it.</p>
+    <p><strong>With your subscription (login)</strong>: open the agent with <code>--interativo</code> and log in inside the box. The login disappears when the box is destroyed.</p>
+    <p>To give access to one of your folders, use <code>--montar origem:destino:ro</code> (<code>:ro</code> = read-only). The project's secrets files still stay out.</p>
+<pre><span class="k">./caixa.sh ~/meu-projeto --rede -- npx -y @deepseek-ai/dsh@latest --help</span>  <span class="c"># tested: 1st time ~5 min (downloads the package)</span>
+<span class="k">./caixa.sh ~/meu-projeto --rede --env ANTHROPIC_API_KEY -- npx -y @anthropic-ai/claude-code -p "rode os testes e corrija o que falhar" --dangerously-skip-permissions</span>
+<span class="k">./caixa.sh ~/meu-projeto --rede --interativo -- npx -y @anthropic-ai/claude-code</span>  <span class="c"># run /login inside</span></pre>
+  </div></div>
+
+  <div class="step"><div class="b">6</div><div>
+    <h3>Review and apply</h3>
+    <p>Each run that changes files saves a <code>caixa-AAAAMMDD-HHMMSS.patch</code>: a text file with the difference (the <em>diff</em>) of everything that changed. It is saved in the folder you ran the command from (or the one you set with <code>--patch PASTA</code>) and is there for you to review; you do not need to apply it with <code>git apply</code>. To bring <strong>exactly what you read</strong> into the original, apply the patch itself with <code>patch -p1</code> inside the project. <code>--aplicar</code> does a <strong>new run</strong> and asks before copying: read that run's patch before answering <code>s</code> (with an agent, each run can come out different). New and changed files come back; <code>node_modules</code>, <code>.venv</code> and caches do not; a file deleted in the box is not deleted in the original.</p>
+<pre><span class="k">less caixa-AAAAMMDD-HHMMSS.patch</span>                      <span class="c"># read</span>
+<span class="k">cd ~/meu-projeto &amp;&amp; patch -p1 &lt; ~/caixa-AAAAMMDD-HHMMSS.patch</span>   <span class="c"># applies exactly what you read</span>
+<span class="c"># or: a new run that asks before copying (read the new patch before s)</span>
+<span class="k">./caixa.sh ~/meu-projeto --rede --aplicar -- sh -c 'npm install &amp;&amp; npm run format'</span></pre>
+  </div></div>
+
+  <div class="step"><div class="b">7</div><div>
+    <h3>Adjust the limits and the image</h3>
+    <p>Default: image <code>node:22-slim</code>, 4 GB of memory, 2 CPUs, 30 minutes. Use <code>--imagem</code> when the command needs another language or tool (the Node image has no <code>make</code>, for example).</p>
+<pre><span class="k">./caixa.sh ~/meu-projeto --rede --memoria 8g --cpus 4 --tempo 7200 -- sh -c 'npm install &amp;&amp; npm run build'</span>
+<span class="k">./caixa.sh ~/meu-projeto --imagem python:3.12 -- make build</span>  <span class="c"># full image, with make</span></pre>
+  </div></div>
+</div></section>
+
+<section id="exemplos"><div class="wrap">
+  <span class="chip">Examples</span>
+  <h2>Real output of the two commands (summarized)</h2>
+  <p class="sub">Run on this machine on 11/10/2026.</p>
+  <div class="ex">
+    <figure><img src="../assets/ex1.jpg" alt="auditar.py output with a score of 6.7 out of 10"><figcaption>The auditor on a sample project: the box is missing (Codex runs without a sandbox), guardrails and verification are halfway there. Score 6.7/10.</figcaption></figure>
+    <figure><img src="../assets/ex2.jpg" alt="caixa.sh output: create, box, destroy"><figcaption>The box: 1 secret was left out, network off, 1 file changed, patch saved, container and copy deleted.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="mapa"><div class="wrap">
+  <span class="chip">Kit map</span>
+  <h2>Every layer has an INEMA kit</h2>
+  <p class="sub">The same 6 layers as the auditor. When one is missing, the auditor's arrow points to the row here.</p>
+  <div class="phase"><div class="tag">Box</div><div class="d"><strong>caixa.sh (this kit) · <a href="https://inematds.github.io/rea-sem-travas/guia/" target="_blank" rel="noopener">rea-sem-travas</a> · <a href="https://inematds.github.io/dsh-orchestrator/guia/" target="_blank" rel="noopener">dsh-orchestrator</a></strong><span>The disposable box; DeepSeek Harness running in a container with an open model; dsh, Codex and Claude Code in the same isolated environment.</span></div></div>
+  <div class="phase"><div class="tag">Approval</div><div class="d"><strong><a href="https://inematds.github.io/agente-blindado/guia/" target="_blank" rel="noopener">agente-blindado</a></strong><span>Approval before destructive actions and minimal permissions, outside the prompt.</span></div></div>
+  <div class="phase"><div class="tag">Guardrails</div><div class="d"><strong><a href="https://inematds.github.io/agente-blindado/guia/" target="_blank" rel="noopener">agente-blindado</a></strong><span>5 guardrails against prompt injection and 10 harmless attacks to test your agent.</span></div></div>
+  <div class="phase"><div class="tag">Verification</div><div class="d"><strong><a href="https://inematds.github.io/agente-que-aprende/guia/" target="_blank" rel="noopener">agente-que-aprende</a></strong><span>Every mistake becomes a rule (hook) that blocks the same mistake next time.</span></div></div>
+  <div class="phase"><div class="tag">Context</div><div class="d"><strong><a href="https://inematds.github.io/memoria-projetos/guia/" target="_blank" rel="noopener">memoria-projetos</a></strong><span>Project memory the agent consults before acting.</span></div></div>
+  <div class="phase"><div class="tag">Secrets</div><div class="d"><strong>caixa.sh (this kit) · <a href="https://inematds.github.io/ia-sem-censura-defensiva/guia/" target="_blank" rel="noopener">ia-sem-censura-defensiva</a></strong><span>The box keeps <code>.env</code> and keys out; the other kit shows credentials kept out of the chat and out of git in a defensive security use case.</span></div></div>
+  <div class="phase"><div class="tag">To understand</div><div class="d"><strong><a href="https://inematds.github.io/ai-harness/" target="_blank" rel="noopener">ai-harness</a> · <a href="https://inematds.github.io/agentes-harness/" target="_blank" rel="noopener">agentes-harness</a> · <a href="https://inematds.github.io/hardnessai/" target="_blank" rel="noopener">hardnessai</a> · <a href="https://inematds.github.io/esforco-certo/guia/" target="_blank" rel="noopener">esforco-certo</a></strong><span>What a harness is (video), a quick course on the terminal and the harness, a complete course on agentic engineering, and how much model effort each task deserves.</span></div></div>
+  <div class="phase"><div class="tag">Sources</div><div class="d"><strong><a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener">DeepSeek Harness</a> · <a href="https://arxiv.org/abs/2609.22978" target="_blank" rel="noopener">DSec (arXiv)</a></strong><span>DeepSeek's open harness (MIT) and the paper on DSec, the platform where DeepSeek creates the boxes to train its agents: ~3 million per day, more than 380 thousand at the same time.</span></div></div>
+</div></section>
+
+<section id="limites"><div class="wrap">
+  <span class="chip">Limits</span>
+  <h2>What the box does not do</h2>
+  <div class="grid g3">
+    <div class="card"><h3>It is not a virtual machine</h3><p>Docker isolates files, network and resources, but shares the system kernel. For code you don't trust at all, use a VM.</p></div>
+    <div class="card"><h3>With network, data can leave</h3><p>With <code>--rede</code>, the agent can send out whatever is in the copy. The secrets were already left out, the rest was not.</p></div>
+    <div class="card"><h3>The auditor points, it doesn't guarantee</h3><p>It reads the most common settings. A high score does not replace reviewing what the agent is allowed to do.</p></div>
+  </div>
+</div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="pill">Docker</div><div class="pill">Python 3</div><div class="pill">Bash</div>
+    <p style="margin-top:18px">Agent Box (caixa-do-agente) · free kit ·
+      <a href="https://github.com/inematds/caixa-do-agente">inematds/caixa-do-agente</a> ·
+      <a href="https://inema.club">INEMA.CLUB</a></p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var KEY='caixa-do-agente-theme';
+    var b=document.body, t=document.getElementById('themeToggle');
+    if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='☀️'; }
+    t.addEventListener('click',function(){
+      var light=b.classList.toggle('light');
+      t.textContent=light?'☀️':'🌙';
+      localStorage.setItem(KEY, light?'light':'dark');
+    });
+  })();
+</script>
+</body>
+</html>
