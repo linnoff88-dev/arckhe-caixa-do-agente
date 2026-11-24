@@ -1,4 +1,4 @@
-﻿# caixa-do-agente
+# caixa-do-agente
 
 <div align="center">
   <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
@@ -6,7 +6,7 @@
 </div>
 
 
-[![Caixa do agente](guia/assets/banner.jpg)](https://inematds.github.io/caixa-do-agente/guia/)
+[![Caixa do agente](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/
 
 **ðŸ‡§ðŸ‡· [PortuguÃªs](README.md) Â· ðŸ‡ºðŸ‡¸ [English](README.en.md) Â· ðŸ‡ªðŸ‡¸ [EspaÃ±ol](README.es.md)**
 
@@ -19,7 +19,7 @@
 
 ## O que Ã©
 
-A caixa-do-agente Ã© um kit gratuito do INEMA para quem jÃ¡ usa agentes de IA no computador (Claude Code, Codex,
+A caixa-do-agente Ã© um kit gratuito do ARCKHÉ para quem jÃ¡ usa agentes de IA no computador (Claude Code, Codex,
 DeepSeek Harness) e quer que eles trabalhem com seguranÃ§a. A ideia vem do que a DeepSeek mostrou: **modelo +
 harness = agente**, e o que faz o agente render Ã© o harness, com o trabalho rodando numa caixa que nasce, executa
 e Ã© destruÃ­da. O kit traz o `caixa.sh`, que roda qualquer agente ou comando numa caixa Docker descartÃ¡vel, sem
@@ -28,12 +28,12 @@ Docker sem `sudo` e Python 3 (Linux; no macOS, `brew install coreutils`).
 
 ## ðŸ“– Guia de uso
 
-Guia completo (landing + passo a passo): **https://inematds.github.io/caixa-do-agente/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/
 
 ## Em 1 minuto
 
 ```bash
-git clone https://github.com/inematds/caixa-do-agente && cd caixa-do-agente
+git clone https://github.com/linnoff88-dev/caixa-do-agente && cd caixa-do-agente
 
 # 1. nota do seu harness (sÃ³ lÃª, nÃ£o muda nada)
 python3 auditar.py ~/meu-projeto
@@ -52,7 +52,7 @@ bash testes/teste.sh
 
 | # | Passo | Comando | Quem |
 |---|---|---|---|
-| 1 | Baixar o kit | `git clone https://github.com/inematds/caixa-do-agente` | vocÃª |
+| 1 | Baixar o kit | `git clone https://github.com/linnoff88-dev/caixa-do-agente` | vocÃª |
 | 2 | Provar a caixa | `bash testes/teste.sh` â†’ `TUDO OK (18/18)` | âš™ï¸ script |
 | 3 | Nota do harness | `python3 auditar.py ~/meu-projeto` | âš™ï¸ script |
 | 4 | Rodar na caixa | `./caixa.sh ~/meu-projeto -- <comando>` | âš™ï¸ script |
@@ -78,25 +78,25 @@ O `--aplicar` copia arquivos novos e alterados; arquivo apagado dentro da caixa 
 
 | camada | o que olha | se faltar, veja |
 |---|---|---|
-| Caixa (sandbox) | sandbox do Claude Code, `sandbox_mode` do Codex, sandbox do dsh | `caixa.sh` Â· [rea-sem-travas](https://inematds.github.io/rea-sem-travas/guia/) |
-| AprovaÃ§Ã£o | nenhum harness no modo "pula tudo" (`bypassPermissions`; Codex `never` + `danger-full-access`) | [agente-blindado](https://inematds.github.io/agente-blindado/guia/) |
-| Travas fora do prompt | regras `deny` e ganchos `PreToolUse` | [agente-blindado](https://inematds.github.io/agente-blindado/guia/) |
-| VerificaÃ§Ã£o | testes no projeto, ganchos `Stop`/`PostToolUse` | [agente-que-aprende](https://inematds.github.io/agente-que-aprende/guia/) |
-| Contexto e memÃ³ria | `AGENTS.md`, `CLAUDE.md` | [memoria-projetos](https://inematds.github.io/memoria-projetos/guia/) |
+| Caixa (sandbox) | sandbox do Claude Code, `sandbox_mode` do Codex, sandbox do dsh | `caixa.sh` Â· [rea-sem-travas](https://linnoff88-dev.github.io/ |
+| AprovaÃ§Ã£o | nenhum harness no modo "pula tudo" (`bypassPermissions`; Codex `never` + `danger-full-access`) | [agente-blindado](https://linnoff88-dev.github.io/ |
+| Travas fora do prompt | regras `deny` e ganchos `PreToolUse` | [agente-blindado](https://linnoff88-dev.github.io/ |
+| VerificaÃ§Ã£o | testes no projeto, ganchos `Stop`/`PostToolUse` | [agente-que-aprende](https://linnoff88-dev.github.io/ |
+| Contexto e memÃ³ria | `AGENTS.md`, `CLAUDE.md` | [memoria-projetos](https://linnoff88-dev.github.io/ |
 | Segredos fora do alcance | `.env` e chaves dentro do projeto | `caixa.sh` |
 
-## Mapa: os outros kits INEMA sobre harness
+## Mapa: os outros kits ARCKHÉ sobre harness
 
 | querâ€¦ | kit |
 |---|---|
-| entender o que Ã© harness (vÃ­deo) | [ai-harness](https://inematds.github.io/ai-harness/) |
-| curso rÃ¡pido: terminal e harness | [agentes-harness](https://inematds.github.io/agentes-harness/) |
-| curso completo de engenharia agÃªntica | [hardnessai](https://inematds.github.io/hardnessai/) |
-| rodar o DeepSeek Harness local com modelo aberto | [rea-sem-travas](https://inematds.github.io/rea-sem-travas/guia/) |
-| DeepSeek Harness + Codex + Claude Code no mesmo ambiente | [dsh-orchestrator](https://inematds.github.io/dsh-orchestrator/guia/) |
-| modelo sem recusa no DeepSeek Harness, para seguranÃ§a defensiva | [ia-sem-censura-defensiva](https://inematds.github.io/ia-sem-censura-defensiva/guia/) |
-| travas contra injeÃ§Ã£o de prompt | [agente-blindado](https://inematds.github.io/agente-blindado/guia/) |
-| gastar menos esforÃ§o do modelo | [esforco-certo](https://inematds.github.io/esforco-certo/guia/) |
+| entender o que Ã© harness (vÃ­deo) | [ai-harness](https://linnoff88-dev.github.io/ |
+| curso rÃ¡pido: terminal e harness | [agentes-harness](https://linnoff88-dev.github.io/ |
+| curso completo de engenharia agÃªntica | [hardnessai](https://linnoff88-dev.github.io/ |
+| rodar o DeepSeek Harness local com modelo aberto | [rea-sem-travas](https://linnoff88-dev.github.io/ |
+| DeepSeek Harness + Codex + Claude Code no mesmo ambiente | [dsh-orchestrator](https://linnoff88-dev.github.io/ |
+| modelo sem recusa no DeepSeek Harness, para seguranÃ§a defensiva | [ia-sem-censura-defensiva](https://linnoff88-dev.github.io/ |
+| travas contra injeÃ§Ã£o de prompt | [agente-blindado](https://linnoff88-dev.github.io/ |
+| gastar menos esforÃ§o do modelo | [esforco-certo](https://linnoff88-dev.github.io/ |
 
 ## Os nÃºmeros da DeepSeek (fonte primÃ¡ria)
 
@@ -113,7 +113,7 @@ O `--aplicar` copia arquivos novos e alterados; arquivo apagado dentro da caixa 
 - Com `--rede`, o agente pode mandar para fora o que estiver na cÃ³pia (os segredos jÃ¡ ficaram de fora).
 - O auditor lÃª as configuraÃ§Ãµes mais comuns; ele aponta caminhos, nÃ£o garante seguranÃ§a.
 
-Projetos e cursos gratuitos: https://inema.club
+Projetos e cursos gratuitos: https://ARCKHÉ AI
 
 ---
 

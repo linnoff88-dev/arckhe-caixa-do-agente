@@ -1,38 +1,38 @@
 # caixa-do-agente
 
-[![Caja del agente](guia/assets/banner-es.jpg)](https://inematds.github.io/caixa-do-agente/guia/es/)
+[![Caja del agente](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/
 
-**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
+**ðŸ‡§ðŸ‡· [PortuguÃªs](README.md) Â· ðŸ‡ºðŸ‡¸ [English](README.en.md) Â· ðŸ‡ªðŸ‡¸ [EspaÃ±ol](README.es.md)**
 
 
-## 🎬 Mira el video
+## ðŸŽ¬ Mira el video
 
-**China trajo un nuevo mensaje: el fin de los agentes** (en portugués): https://www.youtube.com/watch?v=XX_yzA8xyt0 · versión vertical: https://www.youtube.com/watch?v=9LB89_ImgPo
+**China trajo un nuevo mensaje: el fin de los agentes** (en portuguÃ©s): https://www.youtube.com/watch?v=XX_yzA8xyt0 Â· versiÃ³n vertical: https://www.youtube.com/watch?v=9LB89_ImgPo
 
-**Tu agente de IA lee tus contraseñas: la caja del agente en palabras simples** (en portugués): https://www.youtube.com/watch?v=PiBmzECMBrk
+**Tu agente de IA lee tus contraseÃ±as: la caja del agente en palabras simples** (en portuguÃ©s): https://www.youtube.com/watch?v=PiBmzECMBrk
 
-## Qué es
+## QuÃ© es
 
-La caixa-do-agente (caja del agente) es un kit gratuito de INEMA para quien ya usa agentes de IA en la computadora
-(Claude Code, Codex, DeepSeek Harness) y quiere que trabajen con seguridad. La idea viene de lo que mostró DeepSeek:
-**modelo + harness = agente**, y lo que hace rendir al agente es el harness, con el trabajo ejecutándose en una caja
+La caixa-do-agente (caja del agente) es un kit gratuito de ARCKHÉ para quien ya usa agentes de IA en la computadora
+(Claude Code, Codex, DeepSeek Harness) y quiere que trabajen con seguridad. La idea viene de lo que mostrÃ³ DeepSeek:
+**modelo + harness = agente**, y lo que hace rendir al agente es el harness, con el trabajo ejecutÃ¡ndose en una caja
 que nace, ejecuta y se destruye. El kit trae `caixa.sh`, que ejecuta cualquier agente o comando en una caja Docker
 desechable, sin red y sin tus `.env`, y `auditar.py`, que le pone nota de 0 a 10 al harness que ya usas. Necesitas
 Docker sin `sudo` y Python 3 (Linux; en macOS, `brew install coreutils`).
 
-## 📖 Guía de uso
+## ðŸ“– GuÃ­a de uso
 
-Guía completa (landing + paso a paso): **https://inematds.github.io/caixa-do-agente/guia/es/**
+GuÃ­a completa (landing + paso a paso): **https://linnoff88-dev.github.io/
 
 ## En 1 minuto
 
 ```bash
-git clone https://github.com/inematds/caixa-do-agente && cd caixa-do-agente
+git clone https://github.com/linnoff88-dev/caixa-do-agente && cd caixa-do-agente
 
 # 1. nota de tu harness (solo lee, no cambia nada)
 python3 auditar.py ~/meu-projeto
 
-# 2. ejecutar algo en una caja desechable: crea → ejecuta → destruye
+# 2. ejecutar algo en una caja desechable: crea â†’ ejecuta â†’ destruye
 ./caixa.sh ~/meu-projeto -- npm test
 
 # 3. agente con la clave del modelo: solo la variable pedida entra en la caja
@@ -42,70 +42,70 @@ python3 auditar.py ~/meu-projeto
 bash testes/teste.sh
 ```
 
-Los flags y la salida de los scripts están en portugués: `--aplicar` = aplicar, `--rede` = red, `--montar` = montar, `--interativo` = interactivo, `--memoria` = memoria, `--tempo` = tiempo, `--imagem` = imagen.
+Los flags y la salida de los scripts estÃ¡n en portuguÃ©s: `--aplicar` = aplicar, `--rede` = red, `--montar` = montar, `--interativo` = interactivo, `--memoria` = memoria, `--tempo` = tiempo, `--imagem` = imagen.
 
 ## El proceso, de principio a fin
 
-| # | Paso | Comando | Quién |
+| # | Paso | Comando | QuiÃ©n |
 |---|---|---|---|
-| 1 | Descargar el kit | `git clone https://github.com/inematds/caixa-do-agente` | tú |
-| 2 | Probar la caja | `bash testes/teste.sh` → `TUDO OK (18/18)` | ⚙️ script |
-| 3 | Nota del harness | `python3 auditar.py ~/meu-projeto` | ⚙️ script |
-| 4 | Ejecutar en la caja | `./caixa.sh ~/meu-projeto -- <cmd>` | ⚙️ script |
-| 5 | Revisar el patch | `less caixa-*.patch` | tú |
-| 6 | Aplicar lo que leíste (opcional) | `cd ~/meu-projeto && patch -p1 < caixa-*.patch` | tú |
-| 7 | Cerrar la capa que falta | el kit que señaló el auditor | tú |
+| 1 | Descargar el kit | `git clone https://github.com/linnoff88-dev/caixa-do-agente` | tÃº |
+| 2 | Probar la caja | `bash testes/teste.sh` â†’ `TUDO OK (18/18)` | âš™ï¸ script |
+| 3 | Nota del harness | `python3 auditar.py ~/meu-projeto` | âš™ï¸ script |
+| 4 | Ejecutar en la caja | `./caixa.sh ~/meu-projeto -- <cmd>` | âš™ï¸ script |
+| 5 | Revisar el patch | `less caixa-*.patch` | tÃº |
+| 6 | Aplicar lo que leÃ­ste (opcional) | `cd ~/meu-projeto && patch -p1 < caixa-*.patch` | tÃº |
+| 7 | Cerrar la capa que falta | el kit que seÃ±alÃ³ el auditor | tÃº |
 
 ## El ciclo de la caja
 
-Quedan fuera de la copia: `.env`, claves y credenciales, `node_modules` y `.venv`. Agente con pantalla (login con la suscripción): `--interativo`.
+Quedan fuera de la copia: `.env`, claves y credenciales, `node_modules` y `.venv`. Agente con pantalla (login con la suscripciÃ³n): `--interativo`.
 
-| paso | qué sucede |
+| paso | quÃ© sucede |
 |---|---|
-| **1. Crear** | copia del proyecto en una carpeta temporal, **sin** `.env`, claves `.pem`, `id_rsa`, `credentials*.json`… |
+| **1. Crear** | copia del proyecto en una carpeta temporal, **sin** `.env`, claves `.pem`, `id_rsa`, `credentials*.json`â€¦ |
 | **2. Caja** | el comando se ejecuta en un contenedor **sin red** (`--rede` la habilita), con tope de memoria, CPU, procesos y tiempo, sin privilegios |
-| **3. Destruir** | muestra cuántos archivos cambiaron, guarda un `.patch`, borra el contenedor y la copia |
+| **3. Destruir** | muestra cuÃ¡ntos archivos cambiaron, guarda un `.patch`, borra el contenedor y la copia |
 
-El proyecto original solo cambia si aplicas: `patch -p1 < caixa-….patch` dentro del proyecto lleva exactamente lo que leíste. `--aplicar` hace una ejecución NUEVA y pregunta antes de copiar; lee el patch de esa ejecución antes de responder `s` (con un agente, cada ejecución sale distinta).
+El proyecto original solo cambia si aplicas: `patch -p1 < caixa-â€¦.patch` dentro del proyecto lleva exactamente lo que leÃ­ste. `--aplicar` hace una ejecuciÃ³n NUEVA y pregunta antes de copiar; lee el patch de esa ejecuciÃ³n antes de responder `s` (con un agente, cada ejecuciÃ³n sale distinta).
 `--aplicar` copia archivos nuevos y modificados; un archivo borrado dentro de la caja no se borra en el original.
 
 ## Las 6 capas que revisa el auditor
 
-| capa | qué mira | si falta, ve |
+| capa | quÃ© mira | si falta, ve |
 |---|---|---|
-| Caja (sandbox) | sandbox de Claude Code, `sandbox_mode` de Codex, sandbox de dsh | `caixa.sh` · [rea-sem-travas](https://inematds.github.io/rea-sem-travas/guia/) |
-| Aprobación | ningún harness en modo "saltar todo" (`bypassPermissions`; Codex `never` + `danger-full-access`) | [agente-blindado](https://inematds.github.io/agente-blindado/guia/) |
-| Bloqueos fuera del prompt | reglas `deny` y hooks `PreToolUse` | [agente-blindado](https://inematds.github.io/agente-blindado/guia/) |
-| Verificación | pruebas en el proyecto, hooks `Stop`/`PostToolUse` | [agente-que-aprende](https://inematds.github.io/agente-que-aprende/guia/) |
-| Contexto y memoria | `AGENTS.md`, `CLAUDE.md` | [memoria-projetos](https://inematds.github.io/memoria-projetos/guia/) |
+| Caja (sandbox) | sandbox de Claude Code, `sandbox_mode` de Codex, sandbox de dsh | `caixa.sh` Â· [rea-sem-travas](https://linnoff88-dev.github.io/ |
+| AprobaciÃ³n | ningÃºn harness en modo "saltar todo" (`bypassPermissions`; Codex `never` + `danger-full-access`) | [agente-blindado](https://linnoff88-dev.github.io/ |
+| Bloqueos fuera del prompt | reglas `deny` y hooks `PreToolUse` | [agente-blindado](https://linnoff88-dev.github.io/ |
+| VerificaciÃ³n | pruebas en el proyecto, hooks `Stop`/`PostToolUse` | [agente-que-aprende](https://linnoff88-dev.github.io/ |
+| Contexto y memoria | `AGENTS.md`, `CLAUDE.md` | [memoria-projetos](https://linnoff88-dev.github.io/ |
 | Secretos fuera de alcance | `.env` y claves dentro del proyecto | `caixa.sh` |
 
-## Mapa: los otros kits INEMA sobre harness
+## Mapa: los otros kits ARCKHÉ sobre harness
 
-| quieres… | kit |
+| quieresâ€¦ | kit |
 |---|---|
-| entender qué es un harness (video) | [ai-harness](https://inematds.github.io/ai-harness/) |
-| curso rápido: terminal y harness | [agentes-harness](https://inematds.github.io/agentes-harness/) |
-| curso completo de ingeniería agéntica | [hardnessai](https://inematds.github.io/hardnessai/) |
-| ejecutar DeepSeek Harness local con modelo abierto | [rea-sem-travas](https://inematds.github.io/rea-sem-travas/guia/) |
-| DeepSeek Harness + Codex + Claude Code en el mismo entorno | [dsh-orchestrator](https://inematds.github.io/dsh-orchestrator/guia/) |
-| modelo sin rechazos en DeepSeek Harness, para seguridad defensiva | [ia-sem-censura-defensiva](https://inematds.github.io/ia-sem-censura-defensiva/guia/) |
-| bloqueos contra inyección de prompt | [agente-blindado](https://inematds.github.io/agente-blindado/guia/) |
-| gastar menos esfuerzo del modelo | [esforco-certo](https://inematds.github.io/esforco-certo/guia/) |
+| entender quÃ© es un harness (video) | [ai-harness](https://linnoff88-dev.github.io/ |
+| curso rÃ¡pido: terminal y harness | [agentes-harness](https://linnoff88-dev.github.io/ |
+| curso completo de ingenierÃ­a agÃ©ntica | [hardnessai](https://linnoff88-dev.github.io/ |
+| ejecutar DeepSeek Harness local con modelo abierto | [rea-sem-travas](https://linnoff88-dev.github.io/ |
+| DeepSeek Harness + Codex + Claude Code en el mismo entorno | [dsh-orchestrator](https://linnoff88-dev.github.io/ |
+| modelo sin rechazos en DeepSeek Harness, para seguridad defensiva | [ia-sem-censura-defensiva](https://linnoff88-dev.github.io/ |
+| bloqueos contra inyecciÃ³n de prompt | [agente-blindado](https://linnoff88-dev.github.io/ |
+| gastar menos esfuerzo del modelo | [esforco-certo](https://linnoff88-dev.github.io/ |
 
-## Los números de DeepSeek (fuente primaria)
+## Los nÃºmeros de DeepSeek (fuente primaria)
 
-- **DeepSeek Harness (`dsh`)**: código abierto (MIT), arquitectura "todo es plugin", en vista previa para desarrolladores;
-  se ejecuta con `npx @deepseek-ai/dsh@latest web` — [github.com/deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness).
-- **DSec**, la plataforma de cajas de DeepSeek: cerca de 3 millones de sandboxes por día por unidad de ~160
-  máquinas, más de 380 mil al mismo tiempo y más de 5 mil creadas por segundo, según la propia DeepSeek —
+- **DeepSeek Harness (`dsh`)**: cÃ³digo abierto (MIT), arquitectura "todo es plugin", en vista previa para desarrolladores;
+  se ejecuta con `npx @deepseek-ai/dsh@latest web` â€” [github.com/deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness).
+- **DSec**, la plataforma de cajas de DeepSeek: cerca de 3 millones de sandboxes por dÃ­a por unidad de ~160
+  mÃ¡quinas, mÃ¡s de 380 mil al mismo tiempo y mÃ¡s de 5 mil creadas por segundo, segÃºn la propia DeepSeek â€”
   [arXiv 2609.22978](https://arxiv.org/abs/2609.22978) (19/09/2026).
 
-## Límites
+## LÃ­mites
 
-- La caja aísla archivos, red y recursos con Docker; no es una máquina virtual. Para código en el que no confías
+- La caja aÃ­sla archivos, red y recursos con Docker; no es una mÃ¡quina virtual. Para cÃ³digo en el que no confÃ­as
   en absoluto, usa una VM.
-- Con `--rede`, el agente puede enviar hacia afuera lo que esté en la copia (los secretos ya quedaron fuera).
-- El auditor lee las configuraciones más comunes; señala caminos, no garantiza seguridad.
+- Con `--rede`, el agente puede enviar hacia afuera lo que estÃ© en la copia (los secretos ya quedaron fuera).
+- El auditor lee las configuraciones mÃ¡s comunes; seÃ±ala caminos, no garantiza seguridad.
 
-Proyectos y cursos gratuitos: https://inema.club
+Proyectos y cursos gratuitos: https://ARCKHÉ AI
