@@ -8,23 +8,23 @@
 # Uso:
 #   ./caixa.sh <pasta-do-projeto> [opções] -- <comando...>
 # Opções:
-#   --imagem IMG     imagem Docker (padrão: node:22-slim)
-#   --rede           libera a rede (padrão: sem rede nenhuma)
-#   --memoria 4g     teto de memória (padrão 4g)
-#   --cpus 2         teto de CPU (padrão 2)
-#   --tempo 1800     teto de tempo em segundos (padrão 1800)
-#   --aplicar        copia as mudanças de volta para o projeto (pede confirmação)
-#   --sim            com --aplicar, não pergunta
+#   --imagem IMG     imagem Docker (padrêo: node:22-slim)
+#   --rede           libera a rede (padrêo: sem rede nenhuma)
+#   --memoria 4g     teto de memória (padrêo 4g)
+#   --cpus 2         teto de CPU (padrêo 2)
+#   --tempo 1800     teto de tempo em segundos (padrêo 1800)
+#   --aplicar        copia as mudanças de volta para o projeto (pede confirmaçêo)
+#   --sim            com --aplicar, nêo pergunta
 #   --env NOME       repassa SÓ esta variável do seu terminal para a caixa (repetível; ex.: a chave do modelo)
 #   --montar O:D[:ro] monta a pasta O do seu computador em D na caixa (repetível; use :ro = só leitura)
-#   --patch PASTA    onde salvar o .patch (padrão: a pasta atual)
+#   --patch PASTA    onde salvar o .patch (padrêo: a pasta atual)
 #   --interativo     abre o terminal da caixa (para agente com tela: claude, codex, dsh tui, login)
 # Exemplos:
 #   ./caixa.sh ~/meu-app -- npm test
 #   ./caixa.sh ~/meu-app --rede -- npx -y @deepseek-ai/dsh@latest --help
 #   ./caixa.sh ~/meu-app --rede --env ANTHROPIC_API_KEY -- npx -y @anthropic-ai/claude-code -p "rode os testes e corrija" --dangerously-skip-permissions
 # Linux. No macOS: brew install coreutils (traz o gtimeout). Docker sem sudo (usuário no grupo docker).
-# node_modules, .venv e caches não voltam para o original nem entram no patch.
+# node_modules, .venv e caches nêo voltam para o original nem entram no patch.
 set -euo pipefail
 
 IMAGEM=node:22-slim REDE=0 MEM=4g CPUS=2 TEMPO=1800 APLICAR=0 SIM=0
@@ -45,7 +45,7 @@ while [ $# -gt 0 ]; do
     --interativo) IT=1; shift;;
     --patch) PATCHDIR=$(cd "$2" && pwd); shift 2;;
     --) shift; break;;
-    *) echo "opção desconhecida: $1" >&2; exit 1;;
+    *) echo "opçêo desconhecida: $1" >&2; exit 1;;
   esac
 done
 [ $# -ge 1 ] || { echo "falta o comando depois de --" >&2; exit 1; }
@@ -102,6 +102,6 @@ if [ "$MUD" -gt 0 ]; then
   fi
 fi
 docker rm -f "$NOME" >/dev/null 2>&1 || true
-docker ps -a --format '{{.Names}}' | grep -qx "$NOME" && echo "  ATENÇÃO: container ainda existe" || echo "  container apagado · cópia apagada"
+docker ps -a --format '{{.Names}}' | grep -qx "$NOME" && echo "  ATENÇêO: container ainda existe" || echo "  container apagado · cópia apagada"
 echo "■ fim em $(( $(date +%s) - T0 ))s"
 exit $RC
