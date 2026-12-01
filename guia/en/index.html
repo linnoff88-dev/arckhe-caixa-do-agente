@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Box (caixa-do-agente) â€” the harness matters more than the model</title>
 <meta name="description" content="Free kit: score your agent's harness from 0 to 10 (Claude Code, Codex, DeepSeek Harness) and run any agent in a disposable Docker box, with no network and without your .env files.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -50,7 +51,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:760px){nav .links a.sec{display:none}}
   @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
@@ -84,7 +85,7 @@
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
   .step>div,.card{min-width:0}
   p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -119,7 +120,7 @@
     <a class="sec" href="#mapa">Kit map</a>
     <span class="lang"><a href="../">PT</a><a class="on" href="./">EN</a><a href="../es/">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">ðŸŒ™</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/caixa-do-agente" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-caixa-do-agente" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -132,10 +133,10 @@
       <p class="lead">Score the harness you already use and run any agent in a box that is created, does the work and is destroyed, with no internet (by default) and without your secrets files. With or without a screen.</p>
       <div class="cta">
         <a class="btn" href="#guia">Start the guide</a>
-        <a class="btn ghost" href="https://github.com/linnoff88-dev/caixa-do-agente" target="_blank" rel="noopener">View on GitHub</a>
+        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-caixa-do-agente" target="_blank" rel="noopener">View on GitHub</a>
       </div>
     </div>
-    <figure><img src="../assets/banner-en.jpg" alt="Agent Box banner: the harness matters more than the model"></figure>
+    <figure><img src="../assets/../capa/capa.png" alt="Agent Box banner: the harness matters more than the model"></figure>
   </div>
 </header>
 
@@ -190,7 +191,7 @@
   <span class="chip">What it is</span>
   <h2>Three pieces, one idea: take care of the agent's body</h2>
   <p class="sub">DeepSeek reported that the same model (V4.1 Flash) solves 65.6% of the DeepSWE tasks (a benchmark of real coding tasks) inside Codex and 74.2% in a minimal harness (mini-SWE): almost 9 points just by swapping the harness (<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash" target="_blank" rel="noopener">model card</a>). This kit brings that idea to your machine.</p>
-  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/banner-grade-en.jpg" alt="The kit's pieces: audit, box, create, execute, destroy and kit map" loading="lazy" style="width:100%;display:block"></figure>
+  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/../capa/capa.png" alt="The kit's pieces: audit, box, create, execute, destroy and kit map" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>ðŸ“Š auditar.py</h3><p>Reads the settings of Claude Code, Codex and DeepSeek Harness and gives a 0 to 10 score across 6 layers: box, approval, guardrails, verification, context and secrets. It only reads, it changes nothing.</p></div>
     <div class="card"><h3>ðŸ“¦ caixa.sh</h3><p>Copies the project without the secrets, runs the command in a container with no network and with memory, CPU and time limits, shows what changed and deletes everything. The original only changes with <code>--aplicar</code>.</p></div>
@@ -234,7 +235,7 @@ rsync --version | head -1</pre></div>
   <div class="step"><div class="b">1</div><div>
     <h3>Get the kit</h3>
     <p>Clone the repository and enter the folder.</p>
-<pre><span class="k">git clone https://github.com/linnoff88-dev/caixa-do-agente &amp;&amp; cd caixa-do-agente</span></pre>
+<pre><span class="k">git clone https://github.com/linnoff88-dev/arckhe-caixa-do-agente &amp;&amp; cd caixa-do-agente</span></pre>
   </div></div>
 
   <div class="step"><div class="b">2</div><div>
@@ -301,13 +302,13 @@ rsync --version | head -1</pre></div>
   <span class="chip">Kit map</span>
   <h2>Every layer has an ARCKHÉ kit</h2>
   <p class="sub">The same 6 layers as the auditor. When one is missing, the auditor's arrow points to the row here.</p>
-  <div class="phase"><div class="tag">Box</div><div class="d"><strong>caixa.sh (this kit) Â· <a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">rea-sem-travas</a> Â· <a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">dsh-orchestrator</a></strong><span>The disposable box; DeepSeek Harness running in a container with an open model; dsh, Codex and Claude Code in the same isolated environment.</span></div></div>
-  <div class="phase"><div class="tag">Approval</div><div class="d"><strong><a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">agente-blindado</a></strong><span>Approval before destructive actions and minimal permissions, outside the prompt.</span></div></div>
-  <div class="phase"><div class="tag">Guardrails</div><div class="d"><strong><a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">agente-blindado</a></strong><span>5 guardrails against prompt injection and 10 harmless attacks to test your agent.</span></div></div>
-  <div class="phase"><div class="tag">Verification</div><div class="d"><strong><a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">agente-que-aprende</a></strong><span>Every mistake becomes a rule (hook) that blocks the same mistake next time.</span></div></div>
-  <div class="phase"><div class="tag">Context</div><div class="d"><strong><a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">memoria-projetos</a></strong><span>Project memory the agent consults before acting.</span></div></div>
-  <div class="phase"><div class="tag">Secrets</div><div class="d"><strong>caixa.sh (this kit) Â· <a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">ia-sem-censura-defensiva</a></strong><span>The box keeps <code>.env</code> and keys out; the other kit shows credentials kept out of the chat and out of git in a defensive security use case.</span></div></div>
-  <div class="phase"><div class="tag">To understand</div><div class="d"><strong><a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">ai-harness</a> Â· <a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">agentes-harness</a> Â· <a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">hardnessai</a> Â· <a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">esforco-certo</a></strong><span>What a harness is (video), a quick course on the terminal and the harness, a complete course on agentic engineering, and how much model effort each task deserves.</span></div></div>
+  <div class="phase"><div class="tag">Box</div><div class="d"><strong>caixa.sh (this kit) Â· <a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">rea-sem-travas</a> Â· <a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">dsh-orchestrator</a></strong><span>The disposable box; DeepSeek Harness running in a container with an open model; dsh, Codex and Claude Code in the same isolated environment.</span></div></div>
+  <div class="phase"><div class="tag">Approval</div><div class="d"><strong><a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">agente-blindado</a></strong><span>Approval before destructive actions and minimal permissions, outside the prompt.</span></div></div>
+  <div class="phase"><div class="tag">Guardrails</div><div class="d"><strong><a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">agente-blindado</a></strong><span>5 guardrails against prompt injection and 10 harmless attacks to test your agent.</span></div></div>
+  <div class="phase"><div class="tag">Verification</div><div class="d"><strong><a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">agente-que-aprende</a></strong><span>Every mistake becomes a rule (hook) that blocks the same mistake next time.</span></div></div>
+  <div class="phase"><div class="tag">Context</div><div class="d"><strong><a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">memoria-projetos</a></strong><span>Project memory the agent consults before acting.</span></div></div>
+  <div class="phase"><div class="tag">Secrets</div><div class="d"><strong>caixa.sh (this kit) Â· <a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">ia-sem-censura-defensiva</a></strong><span>The box keeps <code>.env</code> and keys out; the other kit shows credentials kept out of the chat and out of git in a defensive security use case.</span></div></div>
+  <div class="phase"><div class="tag">To understand</div><div class="d"><strong><a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">ai-harness</a> Â· <a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">agentes-harness</a> Â· <a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">hardnessai</a> Â· <a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">esforco-certo</a></strong><span>What a harness is (video), a quick course on the terminal and the harness, a complete course on agentic engineering, and how much model effort each task deserves.</span></div></div>
   <div class="phase"><div class="tag">Sources</div><div class="d"><strong><a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener">DeepSeek Harness</a> Â· <a href="https://arxiv.org/abs/2609.22978" target="_blank" rel="noopener">DSec (arXiv)</a></strong><span>DeepSeek's open harness (MIT) and the paper on DSec, the platform where DeepSeek creates the boxes to train its agents: ~3 million per day, more than 380 thousand at the same time.</span></div></div>
 </div></section>
 
@@ -325,7 +326,7 @@ rsync --version | head -1</pre></div>
   <div class="wrap">
     <div class="pill">Docker</div><div class="pill">Python 3</div><div class="pill">Bash</div>
     <p style="margin-top:18px">Agent Box (caixa-do-agente) Â· free kit Â·
-      <a href="https://github.com/linnoff88-dev/caixa-do-agente">linnoff88-dev/caixa-do-agente</a> Â·
+      <a href="https://github.com/linnoff88-dev/arckhe-caixa-do-agente">linnoff88-dev/caixa-do-agente</a> Â·
       <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>

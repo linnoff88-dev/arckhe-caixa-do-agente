@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Caja del agente (caixa-do-agente) ê¢â¬â el harness vale mêÂ¡s que el modelo</title>
 <meta name="description" content="Kit gratis: ponle nota de 0 a 10 al harness de tu agente (Claude Code, Codex, DeepSeek Harness) y ejecuta cualquier agente en una caja Docker desechable, sin red y sin tus .env.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -50,7 +51,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:760px){nav .links a.sec{display:none}}
   @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
@@ -84,7 +85,7 @@
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
   .step>div,.card{min-width:0}
   p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -119,7 +120,7 @@
     <a class="sec" href="#mapa">Mapa de kits</a>
     <span class="lang"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">ê°Å¸Åâ¢</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/caixa-do-agente" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-caixa-do-agente" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -132,10 +133,10 @@
       <p class="lead">Ponle nota al harness que ya usas y ejecuta cualquier agente en una caja que nace, trabaja y se destruye, sin internet (por defecto) y sin tus archivos de contraseêÂ±as. Con o sin pantalla.</p>
       <div class="cta">
         <a class="btn" href="#guia">Empezar la guêÂ­a</a>
-        <a class="btn ghost" href="https://github.com/linnoff88-dev/caixa-do-agente" target="_blank" rel="noopener">Ver en GitHub</a>
+        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-caixa-do-agente" target="_blank" rel="noopener">Ver en GitHub</a>
       </div>
     </div>
-    <figure><img src="../assets/banner-es.jpg" alt="Banner Caja del agente: el harness vale mêÂ¡s que el modelo"></figure>
+    <figure><img src="../assets/../capa/capa.png" alt="Banner Caja del agente: el harness vale mêÂ¡s que el modelo"></figure>
   </div>
 </header>
 
@@ -190,7 +191,7 @@
   <span class="chip">QuêÂ© es</span>
   <h2>Tres piezas, una idea: cuida el cuerpo del agente</h2>
   <p class="sub">DeepSeek publicêÂ³ que el mismo modelo (V4.1 Flash) acierta el 65,6% de las tareas de DeepSWE (una prueba de tareas reales de programaciêÂ³n) dentro de Codex y el 74,2% en un harness mêÂ­nimo (mini-SWE): casi 9 puntos solo con cambiar el harness (<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash" target="_blank" rel="noopener">tarjeta del modelo</a>). Este kit lleva esa idea a tu mêÂ¡quina.</p>
-  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/banner-grade-es.jpg" alt="Las piezas del kit: auditar, caja, crear, ejecutar, destruir y mapa de kits" loading="lazy" style="width:100%;display:block"></figure>
+  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/../capa/capa.png" alt="Las piezas del kit: auditar, caja, crear, ejecutar, destruir y mapa de kits" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>ê°Å¸âÅ  auditar.py</h3><p>Lee la configuraciêÂ³n de Claude Code, Codex y DeepSeek Harness y da una nota de 0 a 10 en 6 capas: caja, aprobaciêÂ³n, bloqueos, verificaciêÂ³n, contexto y secretos. Solo lee, no cambia nada.</p></div>
     <div class="card"><h3>ê°Å¸âÂ¦ caixa.sh</h3><p>Copia el proyecto sin los secretos, ejecuta el comando en un contenedor sin red y con tope de memoria, CPU y tiempo, muestra quêÂ© cambiêÂ³ y borra todo. El original solo cambia con <code>--aplicar</code>.</p></div>
@@ -234,7 +235,7 @@ rsync --version | head -1</pre></div>
   <div class="step"><div class="b">1</div><div>
     <h3>Descarga el kit</h3>
     <p>Clona el repositorio y entra en la carpeta.</p>
-<pre><span class="k">git clone https://github.com/linnoff88-dev/caixa-do-agente &amp;&amp; cd caixa-do-agente</span></pre>
+<pre><span class="k">git clone https://github.com/linnoff88-dev/arckhe-caixa-do-agente &amp;&amp; cd caixa-do-agente</span></pre>
   </div></div>
 
   <div class="step"><div class="b">2</div><div>
@@ -301,13 +302,13 @@ rsync --version | head -1</pre></div>
   <span class="chip">Mapa de kits</span>
   <h2>Cada capa tiene un kit ARCKHê</h2>
   <p class="sub">Las mismas 6 capas del auditor. Cuando falta una, la flecha del auditor apunta a la fila de aquêÂ­.</p>
-  <div class="phase"><div class="tag">Caja</div><div class="d"><strong>caixa.sh (este kit) êÂ· <a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">rea-sem-travas</a> êÂ· <a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">dsh-orchestrator</a></strong><span>La caja desechable; el DeepSeek Harness en contenedor con modelo abierto; dsh, Codex y Claude Code en el mismo entorno aislado.</span></div></div>
-  <div class="phase"><div class="tag">AprobaciêÂ³n</div><div class="d"><strong><a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">agente-blindado</a></strong><span>AprobaciêÂ³n antes de una acciêÂ³n destructiva y permisos mêÂ­nimos, fuera del prompt.</span></div></div>
-  <div class="phase"><div class="tag">Bloqueos</div><div class="d"><strong><a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">agente-blindado</a></strong><span>5 bloqueos contra inyecciêÂ³n de prompt y 10 ataques inofensivos para medir tu agente.</span></div></div>
-  <div class="phase"><div class="tag">VerificaciêÂ³n</div><div class="d"><strong><a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">agente-que-aprende</a></strong><span>Cada error se vuelve una regla (gancho) que bloquea el mismo error la prêÂ³xima vez.</span></div></div>
-  <div class="phase"><div class="tag">Contexto</div><div class="d"><strong><a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">memoria-projetos</a></strong><span>Memoria del proyecto que el agente consulta antes de actuar.</span></div></div>
-  <div class="phase"><div class="tag">Secretos</div><div class="d"><strong>caixa.sh (este kit) êÂ· <a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">ia-sem-censura-defensiva</a></strong><span>La caja deja <code>.env</code> y claves fuera; el otro kit muestra credenciales fuera del chat y de git en un uso de seguridad defensiva.</span></div></div>
-  <div class="phase"><div class="tag">Para entender</div><div class="d"><strong><a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">ai-harness</a> êÂ· <a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">agentes-harness</a> êÂ· <a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">hardnessai</a> êÂ· <a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">esforco-certo</a></strong><span>QuêÂ© es un harness (video), curso rêÂ¡pido de terminal y harness, curso completo de ingenierêÂ­a agêÂ©ntica, y cuêÂ¡nto esfuerzo del modelo merece cada tarea.</span></div></div>
+  <div class="phase"><div class="tag">Caja</div><div class="d"><strong>caixa.sh (este kit) êÂ· <a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">rea-sem-travas</a> êÂ· <a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">dsh-orchestrator</a></strong><span>La caja desechable; el DeepSeek Harness en contenedor con modelo abierto; dsh, Codex y Claude Code en el mismo entorno aislado.</span></div></div>
+  <div class="phase"><div class="tag">AprobaciêÂ³n</div><div class="d"><strong><a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">agente-blindado</a></strong><span>AprobaciêÂ³n antes de una acciêÂ³n destructiva y permisos mêÂ­nimos, fuera del prompt.</span></div></div>
+  <div class="phase"><div class="tag">Bloqueos</div><div class="d"><strong><a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">agente-blindado</a></strong><span>5 bloqueos contra inyecciêÂ³n de prompt y 10 ataques inofensivos para medir tu agente.</span></div></div>
+  <div class="phase"><div class="tag">VerificaciêÂ³n</div><div class="d"><strong><a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">agente-que-aprende</a></strong><span>Cada error se vuelve una regla (gancho) que bloquea el mismo error la prêÂ³xima vez.</span></div></div>
+  <div class="phase"><div class="tag">Contexto</div><div class="d"><strong><a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">memoria-projetos</a></strong><span>Memoria del proyecto que el agente consulta antes de actuar.</span></div></div>
+  <div class="phase"><div class="tag">Secretos</div><div class="d"><strong>caixa.sh (este kit) êÂ· <a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">ia-sem-censura-defensiva</a></strong><span>La caja deja <code>.env</code> y claves fuera; el otro kit muestra credenciales fuera del chat y de git en un uso de seguridad defensiva.</span></div></div>
+  <div class="phase"><div class="tag">Para entender</div><div class="d"><strong><a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">ai-harness</a> êÂ· <a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">agentes-harness</a> êÂ· <a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">hardnessai</a> êÂ· <a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">esforco-certo</a></strong><span>QuêÂ© es un harness (video), curso rêÂ¡pido de terminal y harness, curso completo de ingenierêÂ­a agêÂ©ntica, y cuêÂ¡nto esfuerzo del modelo merece cada tarea.</span></div></div>
   <div class="phase"><div class="tag">Fuentes</div><div class="d"><strong><a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener">DeepSeek Harness</a> êÂ· <a href="https://arxiv.org/abs/2609.22978" target="_blank" rel="noopener">DSec (arXiv)</a></strong><span>El harness abierto de DeepSeek (MIT) y el artêÂ­culo de DSec, la plataforma donde DeepSeek crea las cajas para entrenar a los agentes: ~3 millones por dêÂ­a, mêÂ¡s de 380 mil al mismo tiempo.</span></div></div>
 </div></section>
 
@@ -325,7 +326,7 @@ rsync --version | head -1</pre></div>
   <div class="wrap">
     <div class="pill">Docker</div><div class="pill">Python 3</div><div class="pill">Bash</div>
     <p style="margin-top:18px">Caja del agente êÂ· kit gratuito êÂ·
-      <a href="https://github.com/linnoff88-dev/caixa-do-agente">linnoff88-dev/caixa-do-agente</a> êÂ·
+      <a href="https://github.com/linnoff88-dev/arckhe-caixa-do-agente">linnoff88-dev/caixa-do-agente</a> êÂ·
       <a href="https://ARCKHê AI">ARCKHê AI</a></p>
   </div>
 </footer>

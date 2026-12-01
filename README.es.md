@@ -1,6 +1,6 @@
 # caixa-do-agente
 
-[![Caja del agente](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/
+[![Caja del agente](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/
 
 **ê°Å¸â¡Â§ê°Å¸â¡Â· [PortuguêÂªs](README.md) êÂ· ê°Å¸â¡Âºê°Å¸â¡Â¸ [English](README.en.md) êÂ· ê°Å¸â¡Âªê°Å¸â¡Â¸ [EspaêÂ±ol](README.es.md)**
 
@@ -22,12 +22,12 @@ Docker sin `sudo` y Python 3 (Linux; en macOS, `brew install coreutils`).
 
 ## ê°Å¸ââ GuêÂ­a de uso
 
-GuêÂ­a completa (landing + paso a paso): **https://linnoff88-dev.github.io/
+GuêÂ­a completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-caixa-do-agente/
 
 ## En 1 minuto
 
 ```bash
-git clone https://github.com/linnoff88-dev/caixa-do-agente && cd caixa-do-agente
+git clone https://github.com/linnoff88-dev/arckhe-caixa-do-agente && cd caixa-do-agente
 
 # 1. nota de tu harness (solo lee, no cambia nada)
 python3 auditar.py ~/meu-projeto
@@ -48,7 +48,7 @@ Los flags y la salida de los scripts estêÂ¡n en portuguêÂ©s: `--aplica
 
 | # | Paso | Comando | QuiêÂ©n |
 |---|---|---|---|
-| 1 | Descargar el kit | `git clone https://github.com/linnoff88-dev/caixa-do-agente` | têÂº |
+| 1 | Descargar el kit | `git clone https://github.com/linnoff88-dev/arckhe-caixa-do-agente` | têÂº |
 | 2 | Probar la caja | `bash testes/teste.sh` ê¢â â `TUDO OK (18/18)` | ê¢Å¡â¢ê¯Â¸Â script |
 | 3 | Nota del harness | `python3 auditar.py ~/meu-projeto` | ê¢Å¡â¢ê¯Â¸Â script |
 | 4 | Ejecutar en la caja | `./caixa.sh ~/meu-projeto -- <cmd>` | ê¢Å¡â¢ê¯Â¸Â script |
@@ -73,25 +73,25 @@ El proyecto original solo cambia si aplicas: `patch -p1 < caixa-ê¢â¬Â¦.p
 
 | capa | quêÂ© mira | si falta, ve |
 |---|---|---|
-| Caja (sandbox) | sandbox de Claude Code, `sandbox_mode` de Codex, sandbox de dsh | `caixa.sh` êÂ· [rea-sem-travas](https://linnoff88-dev.github.io/ |
-| AprobaciêÂ³n | ningêÂºn harness en modo "saltar todo" (`bypassPermissions`; Codex `never` + `danger-full-access`) | [agente-blindado](https://linnoff88-dev.github.io/ |
-| Bloqueos fuera del prompt | reglas `deny` y hooks `PreToolUse` | [agente-blindado](https://linnoff88-dev.github.io/ |
-| VerificaciêÂ³n | pruebas en el proyecto, hooks `Stop`/`PostToolUse` | [agente-que-aprende](https://linnoff88-dev.github.io/ |
-| Contexto y memoria | `AGENTS.md`, `CLAUDE.md` | [memoria-projetos](https://linnoff88-dev.github.io/ |
+| Caja (sandbox) | sandbox de Claude Code, `sandbox_mode` de Codex, sandbox de dsh | `caixa.sh` êÂ· [rea-sem-travas](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
+| AprobaciêÂ³n | ningêÂºn harness en modo "saltar todo" (`bypassPermissions`; Codex `never` + `danger-full-access`) | [agente-blindado](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
+| Bloqueos fuera del prompt | reglas `deny` y hooks `PreToolUse` | [agente-blindado](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
+| VerificaciêÂ³n | pruebas en el proyecto, hooks `Stop`/`PostToolUse` | [agente-que-aprende](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
+| Contexto y memoria | `AGENTS.md`, `CLAUDE.md` | [memoria-projetos](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
 | Secretos fuera de alcance | `.env` y claves dentro del proyecto | `caixa.sh` |
 
 ## Mapa: los otros kits ARCKHê sobre harness
 
 | quieresê¢â¬Â¦ | kit |
 |---|---|
-| entender quêÂ© es un harness (video) | [ai-harness](https://linnoff88-dev.github.io/ |
-| curso rêÂ¡pido: terminal y harness | [agentes-harness](https://linnoff88-dev.github.io/ |
-| curso completo de ingenierêÂ­a agêÂ©ntica | [hardnessai](https://linnoff88-dev.github.io/ |
-| ejecutar DeepSeek Harness local con modelo abierto | [rea-sem-travas](https://linnoff88-dev.github.io/ |
-| DeepSeek Harness + Codex + Claude Code en el mismo entorno | [dsh-orchestrator](https://linnoff88-dev.github.io/ |
-| modelo sin rechazos en DeepSeek Harness, para seguridad defensiva | [ia-sem-censura-defensiva](https://linnoff88-dev.github.io/ |
-| bloqueos contra inyecciêÂ³n de prompt | [agente-blindado](https://linnoff88-dev.github.io/ |
-| gastar menos esfuerzo del modelo | [esforco-certo](https://linnoff88-dev.github.io/ |
+| entender quêÂ© es un harness (video) | [ai-harness](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
+| curso rêÂ¡pido: terminal y harness | [agentes-harness](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
+| curso completo de ingenierêÂ­a agêÂ©ntica | [hardnessai](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
+| ejecutar DeepSeek Harness local con modelo abierto | [rea-sem-travas](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
+| DeepSeek Harness + Codex + Claude Code en el mismo entorno | [dsh-orchestrator](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
+| modelo sin rechazos en DeepSeek Harness, para seguridad defensiva | [ia-sem-censura-defensiva](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
+| bloqueos contra inyecciêÂ³n de prompt | [agente-blindado](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
+| gastar menos esfuerzo del modelo | [esforco-certo](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
 
 ## Los nêÂºmeros de DeepSeek (fuente primaria)
 

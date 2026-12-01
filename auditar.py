@@ -25,11 +25,11 @@ HOME = Path.home()
 SEGREDOS = ['.env', '.env.*', '*.pem', '*.key', 'id_rsa*', 'id_ed25519*', '*.p12', 'credentials*.json',
             'service-account*.json', '.netrc', '.npmrc', '.pypirc', 'token*.json', 'secrets.json', 'secrets.yaml', 'secrets.yml', 'secrets.toml', 'secrets.env', '.secrets']
 KITS = {
-    'caixa': 'caixa.sh deste kit; DeepSeek Harness em container: rea-sem-travas (https://linnoff88-dev.github.io/
-    'aprovacao': 'agente-blindado ê¢â¬â aprovaêÂ§êÂ£o antes de aêÂ§êÂ£o destrutiva (https://linnoff88-dev.github.io/
-    'travas': 'agente-blindado ê¢â¬â 5 travas fora do prompt (https://linnoff88-dev.github.io/
-    'verificacao': 'agente-que-aprende ê¢â¬â liêÂ§êÂ£o vira trava (https://linnoff88-dev.github.io/
-    'contexto': 'memoria-projetos (https://linnoff88-dev.github.io/
+    'caixa': 'caixa.sh deste kit; DeepSeek Harness em container: rea-sem-travas (https://linnoff88-dev.github.io/arckhe-caixa-do-agente/
+    'aprovacao': 'agente-blindado ê¢â¬â aprovaêÂ§êÂ£o antes de aêÂ§êÂ£o destrutiva (https://linnoff88-dev.github.io/arckhe-caixa-do-agente/
+    'travas': 'agente-blindado ê¢â¬â 5 travas fora do prompt (https://linnoff88-dev.github.io/arckhe-caixa-do-agente/
+    'verificacao': 'agente-que-aprende ê¢â¬â liêÂ§êÂ£o vira trava (https://linnoff88-dev.github.io/arckhe-caixa-do-agente/
+    'contexto': 'memoria-projetos (https://linnoff88-dev.github.io/arckhe-caixa-do-agente/
     'segredos': 'caixa.sh deste kit (deixa .env e chaves fora da caixa)',
     'plugins': 'DeepSeek Harness: tudo êÂ© plugin (https://github.com/deepseek-ai/deepseek-harness)',
 }
