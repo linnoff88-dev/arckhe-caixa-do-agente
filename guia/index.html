@@ -40,8 +40,8 @@
   nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
   nav .brand .emoji{font-size:1.25rem}
   nav .sep{color:var(--mut);opacity:.45}
-  nav .ARCKHê{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .ARCKHê:hover{filter:brightness(1.15)}
+  nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .ARCKHÉ:hover{filter:brightness(1.15)}
   nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
   nav .pro:hover{filter:brightness(1.15)}
   nav .clubpro{display:inline-flex;align-items:center;gap:6px}
@@ -108,9 +108,9 @@
   <a class="brand" href="#top"><span class="emoji">ê°Å¸âÂ¦</span> Caixa do agente</a>
   <span class="sep">|</span>
   <span class="clubpro">
-    <a class="ARCKHê" href="https://ARCKHê AI" target="_blank" rel="noopener">ARCKHê AI</a>
+    <a class="ARCKHÉ" href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a>
     <span class="sep">-</span>
-    <a class="pro" href="https://ARCKHê.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="pro" href="https://ARCKHÉ.pro" target="_blank" rel="noopener">PRO</a>
   </span>
   <div class="links">
     <a class="sec" href="#oque">O que êÂ©</a>
@@ -180,7 +180,7 @@
     <div class="card"><h3>ê°Å¸Â§Â  Contexto</h3><p>O agente tem instruêÂ§êÂµes e memêÂ³ria do projeto?</p></div>
     <div class="card"><h3>ê°Å¸ââ Segredos</h3><p>As senhas estêÂ£o fora do alcance dele?</p></div>
   </div>
-  <p>Em cada camada que falta, o auditor aponta o kit ARCKHê que resolve.</p>
+  <p>Em cada camada que falta, o auditor aponta o kit ARCKHÉ que resolve.</p>
   <p class="sub" style="margin-top:22px"><strong>Em uma frase:</strong> o seu agente êÂ© o funcionêÂ¡rio; a caixa-do-agente êÂ© a sala segura onde qualquer funcionêÂ¡rio trabalha, mais uma nota que diz o quanto a sua sala estêÂ¡ protegida.</p>
   <p style="margin-top:22px"><strong>Assista êÂ  explicaêÂ§êÂ£o em vêÂ­deo:</strong></p>
   <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><a class="btn" href="https://www.youtube.com/watch?v=PiBmzECMBrk" target="_blank" rel="noopener">Ver no YouTube (16:9)</a></p>
@@ -194,7 +194,7 @@
   <div class="grid g3">
     <div class="card"><h3>ê°Å¸âÅ  auditar.py</h3><p>LêÂª as configuraêÂ§êÂµes do Claude Code, do Codex e do DeepSeek Harness e dêÂ¡ nota de 0 a 10 em 6 camadas: caixa, aprovaêÂ§êÂ£o, travas, verificaêÂ§êÂ£o, contexto e segredos. SêÂ³ lêÂª, nêÂ£o muda nada.</p></div>
     <div class="card"><h3>ê°Å¸âÂ¦ caixa.sh</h3><p>Copia o projeto sem os segredos, roda o comando num container sem rede e com teto de memêÂ³ria, CPU e tempo, mostra o que mudou e apaga tudo. O original sêÂ³ muda com <code>--aplicar</code>.</p></div>
-    <div class="card"><h3>ê°Å¸âÂºê¯Â¸Â Mapa de kits</h3><p>Cada camada que faltar aponta para um kit ARCKHê que resolve: travas contra injeêÂ§êÂ£o de prompt, liêÂ§êÂ£o que vira trava, memêÂ³ria do projeto, DeepSeek Harness local.</p></div>
+    <div class="card"><h3>ê°Å¸âÂºê¯Â¸Â Mapa de kits</h3><p>Cada camada que faltar aponta para um kit ARCKHÉ que resolve: travas contra injeêÂ§êÂ£o de prompt, liêÂ§êÂ£o que vira trava, memêÂ³ria do projeto, DeepSeek Harness local.</p></div>
   </div>
 </div></section>
 
@@ -298,7 +298,7 @@ rsync --version | head -1</pre></div>
 
 <section id="mapa"><div class="wrap">
   <span class="chip">Mapa de kits</span>
-  <h2>Cada camada tem um kit ARCKHê</h2>
+  <h2>Cada camada tem um kit ARCKHÉ</h2>
   <p class="sub">As mesmas 6 camadas do auditor. Quando uma falta, a seta do auditor aponta para a linha daqui.</p>
   <div class="phase"><div class="tag">Caixa</div><div class="d"><strong>caixa.sh (este kit) êÂ· <a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">rea-sem-travas</a> êÂ· <a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">dsh-orchestrator</a></strong><span>A caixa descartêÂ¡vel; o DeepSeek Harness rodando em container com modelo aberto; dsh, Codex e Claude Code no mesmo ambiente isolado.</span></div></div>
   <div class="phase"><div class="tag">AprovaêÂ§êÂ£o</div><div class="d"><strong><a href="https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ target="_blank" rel="noopener">agente-blindado</a></strong><span>AprovaêÂ§êÂ£o antes de aêÂ§êÂ£o destrutiva e permissêÂµes mêÂ­nimas, fora do prompt.</span></div></div>
@@ -325,7 +325,7 @@ rsync --version | head -1</pre></div>
     <div class="pill">Docker</div><div class="pill">Python 3</div><div class="pill">Bash</div>
     <p style="margin-top:18px">Caixa do agente êÂ· kit gratuito êÂ·
       <a href="https://github.com/linnoff88-dev/arckhe-caixa-do-agente">linnoff88-dev/caixa-do-agente</a> êÂ·
-      <a href="https://ARCKHê AI">ARCKHê AI</a></p>
+      <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>
 

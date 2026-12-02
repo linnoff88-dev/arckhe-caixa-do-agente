@@ -13,7 +13,7 @@
 
 ## QuêÂ© es
 
-La caixa-do-agente (caja del agente) es un kit gratuito de ARCKHê para quien ya usa agentes de IA en la computadora
+La caixa-do-agente (caja del agente) es un kit gratuito de ARCKHÉ para quien ya usa agentes de IA en la computadora
 (Claude Code, Codex, DeepSeek Harness) y quiere que trabajen con seguridad. La idea viene de lo que mostrêÂ³ DeepSeek:
 **modelo + harness = agente**, y lo que hace rendir al agente es el harness, con el trabajo ejecutêÂ¡ndose en una caja
 que nace, ejecuta y se destruye. El kit trae `caixa.sh`, que ejecuta cualquier agente o comando en una caja Docker
@@ -80,7 +80,7 @@ El proyecto original solo cambia si aplicas: `patch -p1 < caixa-ê¢â¬Â¦.p
 | Contexto y memoria | `AGENTS.md`, `CLAUDE.md` | [memoria-projetos](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
 | Secretos fuera de alcance | `.env` y claves dentro del proyecto | `caixa.sh` |
 
-## Mapa: los otros kits ARCKHê sobre harness
+## Mapa: los otros kits ARCKHÉ sobre harness
 
 | quieresê¢â¬Â¦ | kit |
 |---|---|
@@ -108,4 +108,4 @@ El proyecto original solo cambia si aplicas: `patch -p1 < caixa-ê¢â¬Â¦.p
 - Con `--rede`, el agente puede enviar hacia afuera lo que estêÂ© en la copia (los secretos ya quedaron fuera).
 - El auditor lee las configuraciones mêÂ¡s comunes; seêÂ±ala caminos, no garantiza seguridad.
 
-Proyectos y cursos gratuitos: https://ARCKHê AI
+Proyectos y cursos gratuitos: https://ARCKHÉ AI
