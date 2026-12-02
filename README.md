@@ -1,6 +1,6 @@
 # caixa-do-agente
 
-[![Caixa do agente](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/)
+[![Caixa do agente](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/index.html)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -72,11 +72,11 @@ O `--aplicar` copia arquivos novos e alterados; arquivo apagado dentro da caixa 
 
 | camada | o que olha | se faltar, veja |
 |---|---|---|
-| Caixa (sandbox) | sandbox do Claude Code, `sandbox_mode` do Codex, sandbox do dsh | `caixa.sh` · [rea-sem-travas](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/) |
-| Aprovação | nenhum harness no modo "pula tudo" (`bypassPermissions`; Codex `never` + `danger-full-access`) | [agente-blindado](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/) |
-| Travas fora do prompt | regras `deny` e ganchos `PreToolUse` | [agente-blindado](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/) |
-| Verificação | testes no projeto, ganchos `Stop`/`PostToolUse` | [agente-que-aprende](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/) |
-| Contexto e memória | `AGENTS.md`, `CLAUDE.md` | [memoria-projetos](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/) |
+| Caixa (sandbox) | sandbox do Claude Code, `sandbox_mode` do Codex, sandbox do dsh | `caixa.sh` · [rea-sem-travas](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/index.html) |
+| Aprovação | nenhum harness no modo "pula tudo" (`bypassPermissions`; Codex `never` + `danger-full-access`) | [agente-blindado](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/index.html) |
+| Travas fora do prompt | regras `deny` e ganchos `PreToolUse` | [agente-blindado](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/index.html) |
+| Verificação | testes no projeto, ganchos `Stop`/`PostToolUse` | [agente-que-aprende](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/index.html) |
+| Contexto e memória | `AGENTS.md`, `CLAUDE.md` | [memoria-projetos](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/index.html) |
 | Segredos fora do alcance | `.env` e chaves dentro do projeto | `caixa.sh` |
 
 ## Mapa: os outros kits ARCKHÉ AI sobre harness
@@ -86,11 +86,11 @@ O `--aplicar` copia arquivos novos e alterados; arquivo apagado dentro da caixa 
 | entender o que é harness (vídeo) | [ai-harness](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ai-harness/) |
 | curso rápido: terminal e harness | [agentes-harness](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/agentes-harness/) |
 | curso completo de engenharia agêntica | [hardnessai](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/hardnessai/) |
-| rodar o DeepSeek Harness local com modelo aberto | [rea-sem-travas](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/) |
-| DeepSeek Harness + Codex + Claude Code no mesmo ambiente | [dsh-orchestrator](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/) |
-| modelo sem recusa no DeepSeek Harness, para segurança defensiva | [ia-sem-censura-defensiva](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/) |
-| travas contra injeção de prompt | [agente-blindado](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/) |
-| gastar menos esforço do modelo | [esforco-certo](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/) |
+| rodar o DeepSeek Harness local com modelo aberto | [rea-sem-travas](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/index.html) |
+| DeepSeek Harness + Codex + Claude Code no mesmo ambiente | [dsh-orchestrator](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/index.html) |
+| modelo sem recusa no DeepSeek Harness, para segurança defensiva | [ia-sem-censura-defensiva](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/index.html) |
+| travas contra injeção de prompt | [agente-blindado](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/index.html) |
+| gastar menos esforço do modelo | [esforco-certo](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/index.html) |
 
 ## Os números da DeepSeek (fonte primária)
 
