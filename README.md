@@ -83,9 +83,9 @@ O `--aplicar` copia arquivos novos e alterados; arquivo apagado dentro da caixa 
 
 | quer… | kit |
 |---|---|
-| entender o que é harness (vídeo) | [ai-harness](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ai-harness/) |
-| curso rápido: terminal e harness | [agentes-harness](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/agentes-harness/) |
-| curso completo de engenharia agêntica | [hardnessai](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/hardnessai/) |
+| entender o que é harness (vídeo) | [ai-harness](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/) |
+| curso rápido: terminal e harness | [agentes-harness](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/) |
+| curso completo de engenharia agêntica | [hardnessai](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/) |
 | rodar o DeepSeek Harness local com modelo aberto | [rea-sem-travas](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/index.html) |
 | DeepSeek Harness + Codex + Claude Code no mesmo ambiente | [dsh-orchestrator](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/index.html) |
 | modelo sem recusa no DeepSeek Harness, para segurança defensiva | [ia-sem-censura-defensiva](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/index.html) |

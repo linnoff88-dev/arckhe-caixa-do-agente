@@ -1,6 +1,6 @@
 # caixa-do-agente
 
-[![Agent Box](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/
+[![Agent Box](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/)](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/
 
 **ðŸ‡§ðŸ‡· [Português](README.md) Â· ðŸ‡ºðŸ‡¸ [English](README.en.md) Â· ðŸ‡ªðŸ‡¸ [Espaê±ol](README.es.md)**
 
