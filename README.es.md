@@ -108,4 +108,4 @@ El proyecto original solo cambia si aplicas: `patch -p1 < caixa-….patch` dentr
 - Con `--rede`, el agente puede enviar hacia afuera lo que esté en la copia (los secretos ya quedaron fuera).
 - El auditor lee las configuraciones más comunes; señala caminos, no garantiza seguridad.
 
-Proyectos y cursos gratuitos: https://linnoff88-dev.github.io/arckhe-caixa-do-agente
+Proyectos y cursos gratuitos: https://linnoff88-dev.github.io/arckhe-caixa-do-agente/

@@ -107,4 +107,4 @@ O `--aplicar` copia arquivos novos e alterados; arquivo apagado dentro da caixa 
 - Com `--rede`, o agente pode mandar para fora o que estiver na cópia (os segredos já ficaram de fora).
 - O auditor lê as configurações mais comuns; ele aponta caminhos, não garante segurança.
 
-Projetos e cursos gratuitos: https://linnoff88-dev.github.io/arckhe-caixa-do-agente
+Projetos e cursos gratuitos: https://linnoff88-dev.github.io/arckhe-caixa-do-agente/
