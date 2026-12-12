@@ -1,28 +1,28 @@
 # caixa-do-agente
 
-[![Agent Box](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/)](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/
+[![Agent Box](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/en/)
 
-**ðŸ‡§ðŸ‡· [Português](README.md) Â· ðŸ‡ºðŸ‡¸ [English](README.en.md) Â· ðŸ‡ªðŸ‡¸ [Espaê±ol](README.es.md)**
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 
-## ðŸŽ¬ Watch the video
+## 🎬 Watch the video
 
-**China sent a new message: the end of agents** (in Portuguese): https://www.youtube.com/watch?v=XX_yzA8xyt0 Â· vertical version: https://www.youtube.com/watch?v=9LB89_ImgPo
+**China sent a new message: the end of agents** (in Portuguese): https://www.youtube.com/watch?v=XX_yzA8xyt0 · vertical version: https://www.youtube.com/watch?v=9LB89_ImgPo
 
 **Your AI agent reads your passwords: the agent box in plain words** (in Portuguese): https://www.youtube.com/watch?v=PiBmzECMBrk
 
 ## What it is
 
-caixa-do-agente (Agent Box) is a free ARCKHÉ kit for people who already use AI agents on their computer (Claude Code,
+caixa-do-agente (Agent Box) is a free ARCKHÉ AI kit for people who already use AI agents on their computer (Claude Code,
 Codex, DeepSeek Harness) and want them to work safely. The idea comes from what DeepSeek showed: **model +
 harness = agent**, and what makes the agent perform is the harness, with the work running in a box that is created,
 executes and is destroyed. The kit includes `caixa.sh`, which runs any agent or command in a disposable Docker box,
 with no network and without your `.env` files, and `auditar.py`, which scores the harness you already use from 0 to
 10. You need Docker without `sudo` and Python 3 (Linux; on macOS, `brew install coreutils`).
 
-## ðŸ“– User guide
+## 📖 User guide
 
-Full guide (landing + step by step): **https://linnoff88-dev.github.io/arckhe-caixa-do-agente/
+Full guide (landing + step by step): **https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/en/**
 
 ## In 1 minute
 
@@ -32,7 +32,7 @@ git clone https://github.com/linnoff88-dev/arckhe-caixa-do-agente && cd caixa-do
 # 1. score your harness (read-only, changes nothing)
 python3 auditar.py ~/meu-projeto
 
-# 2. run something in a disposable box: create â†’ run â†’ destroy
+# 2. run something in a disposable box: create → run → destroy
 ./caixa.sh ~/meu-projeto -- npm test
 
 # 3. agent with the model key: only the requested variable goes into the box
@@ -49,9 +49,9 @@ Flags and script output are in Portuguese: `--aplicar` = apply, `--rede` = netwo
 | # | Step | Command | Who |
 |---|---|---|---|
 | 1 | Get the kit | `git clone https://github.com/linnoff88-dev/arckhe-caixa-do-agente` | you |
-| 2 | Prove the box | `bash testes/teste.sh` â†’ `TUDO OK (18/18)` | âš™ï¸ script |
-| 3 | Score the harness | `python3 auditar.py ~/meu-projeto` | âš™ï¸ script |
-| 4 | Run in the box | `./caixa.sh ~/meu-projeto -- <cmd>` | âš™ï¸ script |
+| 2 | Prove the box | `bash testes/teste.sh` → `TUDO OK (18/18)` | ⚙️ script |
+| 3 | Score the harness | `python3 auditar.py ~/meu-projeto` | ⚙️ script |
+| 4 | Run in the box | `./caixa.sh ~/meu-projeto -- <cmd>` | ⚙️ script |
 | 5 | Review the patch | `less caixa-*.patch` | you |
 | 6 | Apply what you read (optional) | `cd ~/meu-projeto && patch -p1 < caixa-*.patch` | you |
 | 7 | Close the missing layer | the kit the auditor pointed to | you |
@@ -62,43 +62,43 @@ Left out of the copy: `.env`, keys and credentials, `node_modules` and `.venv`. 
 
 | step | what happens |
 |---|---|
-| **1. Create** | copy of the project in a temporary folder, **without** `.env`, `.pem` keys, `id_rsa`, `credentials*.json`â€¦ |
+| **1. Create** | copy of the project in a temporary folder, **without** `.env`, `.pem` keys, `id_rsa`, `credentials*.json`… |
 | **2. Box** | the command runs in a container **with no network** (`--rede` enables it), with memory, CPU, process and time limits, without privileges |
 | **3. Destroy** | shows how many files changed, saves a `.patch`, deletes the container and the copy |
 
-The original project only changes if you apply: `patch -p1 < caixa-â€¦.patch` inside the project brings exactly what you read. `--aplicar` does a NEW run and asks before copying; read that run's patch before answering `s` (with an agent, each run comes out different).
+The original project only changes if you apply: `patch -p1 < caixa-….patch` inside the project brings exactly what you read. `--aplicar` does a NEW run and asks before copying; read that run's patch before answering `s` (with an agent, each run comes out different).
 `--aplicar` copies new and changed files; a file deleted inside the box is not deleted in the original.
 
 ## The 6 layers the auditor checks
 
 | layer | what it looks at | if missing, see |
 |---|---|---|
-| Box (sandbox) | Claude Code sandbox, Codex `sandbox_mode`, dsh sandbox | `caixa.sh` Â· [rea-sem-travas](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
-| Approval | no harness in "skip everything" mode (`bypassPermissions`; Codex `never` + `danger-full-access`) | [agente-blindado](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
-| Guardrails outside the prompt | `deny` rules and `PreToolUse` hooks | [agente-blindado](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
-| Verification | tests in the project, `Stop`/`PostToolUse` hooks | [agente-que-aprende](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
-| Context and memory | `AGENTS.md`, `CLAUDE.md` | [memoria-projetos](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
+| Box (sandbox) | Claude Code sandbox, Codex `sandbox_mode`, dsh sandbox | `caixa.sh` · [rea-sem-travas](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/) |
+| Approval | no harness in "skip everything" mode (`bypassPermissions`; Codex `never` + `danger-full-access`) | [agente-blindado](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/) |
+| Guardrails outside the prompt | `deny` rules and `PreToolUse` hooks | [agente-blindado](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/) |
+| Verification | tests in the project, `Stop`/`PostToolUse` hooks | [agente-que-aprende](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/) |
+| Context and memory | `AGENTS.md`, `CLAUDE.md` | [memoria-projetos](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/) |
 | Secrets out of reach | `.env` and keys inside the project | `caixa.sh` |
 
-## Map: the other ARCKHÉ kits about harnesses
+## Map: the other ARCKHÉ AI kits about harnesses
 
-| want toâ€¦ | kit |
+| want to… | kit |
 |---|---|
-| understand what a harness is (video) | [ai-harness](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
-| quick course: terminal and harness | [agentes-harness](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
-| complete course on agentic engineering | [hardnessai](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
-| run DeepSeek Harness locally with an open model | [rea-sem-travas](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
-| DeepSeek Harness + Codex + Claude Code in the same environment | [dsh-orchestrator](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
-| a model with no refusals in DeepSeek Harness, for defensive security | [ia-sem-censura-defensiva](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
-| guardrails against prompt injection | [agente-blindado](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
-| spend less model effort | [esforco-certo](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ |
+| understand what a harness is (video) | [ai-harness](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/ai-harness/) |
+| quick course: terminal and harness | [agentes-harness](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/agentes-harness/) |
+| complete course on agentic engineering | [hardnessai](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/hardnessai/) |
+| run DeepSeek Harness locally with an open model | [rea-sem-travas](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/) |
+| DeepSeek Harness + Codex + Claude Code in the same environment | [dsh-orchestrator](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/) |
+| a model with no refusals in DeepSeek Harness, for defensive security | [ia-sem-censura-defensiva](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/) |
+| guardrails against prompt injection | [agente-blindado](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/) |
+| spend less model effort | [esforco-certo](https://linnoff88-dev.github.io/arckhe-caixa-do-agente/guia/) |
 
 ## DeepSeek's numbers (primary source)
 
 - **DeepSeek Harness (`dsh`)**: open source (MIT), "everything is a plugin" architecture, in developer preview;
-  runs with `npx @deepseek-ai/dsh@latest web` â€” [github.com/deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness).
+  runs with `npx @deepseek-ai/dsh@latest web` — [github.com/deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness).
 - **DSec**, DeepSeek's box platform: about 3 million sandboxes per day per unit of ~160 machines, more than 380
-  thousand at the same time and more than 5 thousand created per second, according to DeepSeek itself â€”
+  thousand at the same time and more than 5 thousand created per second, according to DeepSeek itself —
   [arXiv 2609.22978](https://arxiv.org/abs/2609.22978) (09/19/2026).
 
 ## Limits
@@ -108,4 +108,4 @@ The original project only changes if you apply: `patch -p1 < caixa-â€¦.patch
 - With `--rede`, the agent can send out whatever is in the copy (the secrets were already left out).
 - The auditor reads the most common settings; it points the way, it does not guarantee security.
 
-Free projects and courses: https://ARCKHÉ AI
+Free projects and courses: https://linnoff88-dev.github.io/arckhe-caixa-do-agente/arckhe-caixa-do-agente
